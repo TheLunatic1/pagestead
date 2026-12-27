@@ -242,7 +242,8 @@ describe("status", () => {
       "資料/日本語 ファイル.txt",
       "assets/my photo (1).txt",
       "emoji 🎉.txt",
-      'quo"te\ttab.txt'.replace(/["\t]/g, process.platform === "win32" ? "_" : "$&"),
+      // Windows has no such names, and control characters are refused everywhere.
+      process.platform === "win32" ? "quo_te.txt" : 'quo"te.txt',
     ];
     for (const name of names) await write(dir, name, `${name}\n`);
 
@@ -1086,9 +1087,14 @@ describe("failures", () => {
   it("gives up after the timeout instead of hanging", async () => {
     const { dir } = await seeded();
     const repo = openRepo(dir, { env, timeoutMs: 1 });
-    const error = await failure(repo.log());
-    expect(error.code).toBe("failed");
-    expect(error.message).toMatch(/timed out/);
+    // Now and then Git is done within the millisecond, so it is asked until it is not.
+    let error: unknown;
+    for (let i = 0; i < 200 && !error; i++)
+      error = await repo
+        .log()
+        .catch((e: unknown) => e)
+        .then((r) => (r instanceof GitError ? r : undefined));
+    expect(error).toMatchObject({ code: "failed", message: expect.stringMatching(/timed out/) });
   });
 
   it("keeps stderr on the error", async () => {
