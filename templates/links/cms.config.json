@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Link page",
+  "settings": {
+    "template": "links",
+    "themePreset": "plum"
+  },
+  "breakpoints": [
+    {
+      "id": "base",
+      "label": "Desktop"
+    },
+    {
+      "id": "tablet",
+      "label": "Tablet",
+      "maxWidth": 991
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile",
+      "maxWidth": 767
+    }
+  ]
+}

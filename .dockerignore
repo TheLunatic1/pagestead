@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.cms
+**/target
+**/test-results
+.git
+.env*
+packages/wasm-kit/pkg
+website/public/try
+playwright-report
+coverage
+apps/desktop/src-tauri/binaries

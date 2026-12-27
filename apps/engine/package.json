@@ -1,0 +1,48 @@
+{
+  "name": "@pagestead/engine",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "pagestead": "./src/main.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun src/main.ts dev",
+    "build": "bun build.ts",
+    "test": "bun test .bun.test"
+  },
+  "dependencies": {
+    "@pagestead/ai": "workspace:*",
+    "@pagestead/canvas-protocol": "workspace:*",
+    "@pagestead/commands": "workspace:*",
+    "@pagestead/css": "workspace:*",
+    "@pagestead/db": "workspace:*",
+    "@pagestead/doc": "workspace:*",
+    "@pagestead/git": "workspace:*",
+    "@pagestead/library": "workspace:*",
+    "@pagestead/mcp": "workspace:*",
+    "@pagestead/renderer": "workspace:*",
+    "@pagestead/schema": "workspace:*",
+    "@pagestead/source": "workspace:*",
+    "@pagestead/sync": "workspace:*",
+    "@pagestead/wasm-kit": "workspace:*",
+    "better-auth": "1.7.32",
+    "fflate": "^0.8.4",
+    "hono": "^5.0.5",
+    "nodemailer": "^11.4.0",
+    "parse5": "^8.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@pagestead/sdk": "workspace:*",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0"
+  }
+}

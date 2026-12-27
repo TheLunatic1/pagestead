@@ -1,0 +1,70 @@
+:root {
+  --color-accent: #0a8f6f; /* cms:token color-accent color */
+  --color-accent-text: color-mix(in srgb, var(--color-accent) 66%, black); /* cms:token color-accent-text color */
+  --color-bg: #f5f7fa; /* cms:token color-bg color */
+  --color-border: #d3dae3; /* cms:token color-border color */
+  --color-danger: #c62828; /* cms:token color-danger color */
+  --color-muted: #566373; /* cms:token color-muted color */
+  --color-on-accent: #ffffff; /* cms:token color-on-accent color */
+  --color-on-primary: #f5f7fa; /* cms:token color-on-primary color */
+  --color-primary: #0e141b; /* cms:token color-primary color */
+  --color-success: #1a7f4b; /* cms:token color-success color */
+  --color-surface: #e9edf2; /* cms:token color-surface color */
+  --color-text: #0e141b; /* cms:token color-text color */
+  --color-warning: #b45309; /* cms:token color-warning color */
+  --container: 1120px; /* cms:token container size */
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; /* cms:token font-body font */
+  --font-heading: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; /* cms:token font-heading font */
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; /* cms:token font-mono font */
+  --gutter: clamp(20px, 5vw, 40px); /* cms:token gutter size */
+  --leading-normal: 1.6;
+  --leading-tight: 1.15;
+  --radius: 6px; /* cms:token radius radius */
+  --radius-lg: 10px; /* cms:token radius-lg radius */
+  --radius-pill: 999px; /* cms:token radius-pill radius */
+  --radius-sm: 3px; /* cms:token radius-sm radius */
+  --section-y: clamp(56px, 8vw, 104px); /* cms:token section-y size */
+  --shadow-lg: 0 2px 4px rgba(14, 20, 27, 0.05), 0 24px 48px rgba(14, 20, 27, 0.14); /* cms:token shadow-lg shadow */
+  --shadow-md: 0 2px 4px rgba(14, 20, 27, 0.06), 0 12px 24px rgba(14, 20, 27, 0.1); /* cms:token shadow-md shadow */
+  --shadow-sm: 0 1px 2px rgba(14, 20, 27, 0.07), 0 4px 12px rgba(14, 20, 27, 0.07); /* cms:token shadow-sm shadow */
+  --space-0-5: 2px; /* cms:token space-0-5 spacing */
+  --space-1: 4px; /* cms:token space-1 spacing */
+  --space-10: 40px; /* cms:token space-10 spacing */
+  --space-12: 48px; /* cms:token space-12 spacing */
+  --space-16: 64px; /* cms:token space-16 spacing */
+  --space-2: 8px; /* cms:token space-2 spacing */
+  --space-20: 80px; /* cms:token space-20 spacing */
+  --space-24: 96px; /* cms:token space-24 spacing */
+  --space-3: 12px; /* cms:token space-3 spacing */
+  --space-4: 16px; /* cms:token space-4 spacing */
+  --space-5: 20px; /* cms:token space-5 spacing */
+  --space-6: 24px; /* cms:token space-6 spacing */
+  --space-8: 32px; /* cms:token space-8 spacing */
+  --text-2xl: 1.5rem; /* cms:token text-2xl font-size */
+  --text-3xl: 1.875rem; /* cms:token text-3xl font-size */
+  --text-4xl: 2.5rem; /* cms:token text-4xl font-size */
+  --text-5xl: 3rem; /* cms:token text-5xl font-size */
+  --text-base: 1rem; /* cms:token text-base font-size */
+  --text-lg: 1.125rem; /* cms:token text-lg font-size */
+  --text-sm: 0.875rem; /* cms:token text-sm font-size */
+  --text-xl: 1.25rem; /* cms:token text-xl font-size */
+  --text-xs: 0.75rem; /* cms:token text-xs font-size */
+}
+[data-theme="dark"] {
+  --color-accent: #19c39a;
+  --color-accent-text: var(--color-accent);
+  --color-bg: #0c1016;
+  --color-border: #263040;
+  --color-danger: #f87171;
+  --color-muted: #8b98a8;
+  --color-on-accent: #03231b;
+  --color-on-primary: #0c1016;
+  --color-primary: #e8eef5;
+  --color-success: #4ade80;
+  --color-surface: #141a22;
+  --color-text: #e8eef5;
+  --color-warning: #fbbf24;
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 48px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.4), 0 12px 24px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+}

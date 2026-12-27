@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "site": {
+    "site": {
+      "id": "site",
+      "name": "Before components",
+      "settings": {},
+      "customCss": {},
+      "config": {}
+    }
+  },
+  "pages": {
+    "index": {
+      "id": "index",
+      "path": "/",
+      "title": "Home",
+      "meta": {},
+      "rootNodeId": "b1"
+    }
+  },
+  "nodes": {
+    "b1": {
+      "id": "b1",
+      "pageId": "index",
+      "parentId": null,
+      "order": "a0",
+      "kind": "element",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "tag": "body"
+    },
+    "m1": {
+      "id": "m1",
+      "pageId": "index",
+      "parentId": "b1",
+      "order": "a0",
+      "kind": "element",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "tag": "main"
+    },
+    "h1": {
+      "id": "h1",
+      "pageId": "index",
+      "parentId": "m1",
+      "order": "a0",
+      "kind": "element",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "tag": "h1"
+    },
+    "h1.a0": {
+      "id": "h1.a0",
+      "pageId": "index",
+      "parentId": "h1",
+      "order": "a0",
+      "kind": "text",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "text": "Hello "
+    },
+    "e1": {
+      "id": "e1",
+      "pageId": "index",
+      "parentId": "h1",
+      "order": "a1",
+      "kind": "element",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "tag": "em"
+    },
+    "e1.a0": {
+      "id": "e1.a0",
+      "pageId": "index",
+      "parentId": "e1",
+      "order": "a0",
+      "kind": "text",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "text": "there"
+    },
+    "w1": {
+      "id": "w1",
+      "pageId": "index",
+      "parentId": "m1",
+      "order": "a1",
+      "kind": "element",
+      "props": {
+        "label": "Third-party element",
+        "variant": "big"
+      },
+      "bindings": {},
+      "classes": [],
+      "tag": "x-widget"
+    },
+    "w2": {
+      "id": "w2",
+      "pageId": "index",
+      "parentId": "w1",
+      "order": "a0",
+      "kind": "element",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "tag": "span"
+    },
+    "w2.a0": {
+      "id": "w2.a0",
+      "pageId": "index",
+      "parentId": "w2",
+      "order": "a0",
+      "kind": "text",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "text": "inside"
+    },
+    "k1": {
+      "id": "k1",
+      "pageId": "index",
+      "parentId": "m1",
+      "order": "a2",
+      "kind": "component",
+      "props": {
+        "title": "a node of kind component from before"
+      },
+      "bindings": {},
+      "classes": [],
+      "tag": "div"
+    },
+    "k2": {
+      "id": "k2",
+      "pageId": "index",
+      "parentId": "k1",
+      "order": "a0",
+      "kind": "element",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "tag": "p"
+    },
+    "k2.a0": {
+      "id": "k2.a0",
+      "pageId": "index",
+      "parentId": "k2",
+      "order": "a0",
+      "kind": "text",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "text": "kept"
+    },
+    "s1": {
+      "id": "s1",
+      "pageId": "index",
+      "parentId": "m1",
+      "order": "a3",
+      "kind": "slot",
+      "props": {
+        "name": "old"
+      },
+      "bindings": {},
+      "classes": []
+    },
+    "s2": {
+      "id": "s2",
+      "pageId": "index",
+      "parentId": "s1",
+      "order": "a0",
+      "kind": "element",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "tag": "p"
+    },
+    "s2.a0": {
+      "id": "s2.a0",
+      "pageId": "index",
+      "parentId": "s2",
+      "order": "a0",
+      "kind": "text",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "text": "a slot node from before"
+    },
+    "c1": {
+      "id": "c1",
+      "pageId": "index",
+      "parentId": "m1",
+      "order": "a4",
+      "kind": "code-component",
+      "props": {
+        "start": "3"
+      },
+      "bindings": {},
+      "classes": [],
+      "tag": "c-counter"
+    },
+    "a1": {
+      "id": "a1",
+      "pageId": "index",
+      "parentId": "m1",
+      "order": "a5",
+      "kind": "element",
+      "props": {
+        "href": "/x"
+      },
+      "bindings": {
+        "href": "site.url"
+      },
+      "classes": [
+        "btn"
+      ],
+      "tag": "a"
+    },
+    "a1.a0": {
+      "id": "a1.a0",
+      "pageId": "index",
+      "parentId": "a1",
+      "order": "a0",
+      "kind": "text",
+      "props": {},
+      "bindings": {},
+      "classes": [],
+      "text": "Go"
+    }
+  },
+  "styleSources": {
+    "btn": {
+      "id": "btn",
+      "kind": "class",
+      "name": "btn"
+    }
+  },
+  "styles": {
+    "m1|base||padding": {
+      "id": "m1|base||padding",
+      "sourceId": "m1",
+      "breakpointId": "base",
+      "state": "",
+      "property": "padding",
+      "value": "24px"
+    },
+    "m1|mobile||padding": {
+      "id": "m1|mobile||padding",
+      "sourceId": "m1",
+      "breakpointId": "mobile",
+      "state": "",
+      "property": "padding",
+      "value": "8px"
+    },
+    "w1|base||display": {
+      "id": "w1|base||display",
+      "sourceId": "w1",
+      "breakpointId": "base",
+      "state": "",
+      "property": "display",
+      "value": "block"
+    },
+    "btn|base||color": {
+      "id": "btn|base||color",
+      "sourceId": "btn",
+      "breakpointId": "base",
+      "state": "",
+      "property": "color",
+      "value": "var(--brand)"
+    }
+  },
+  "breakpoints": {
+    "base": {
+      "id": "base",
+      "label": "Desktop"
+    },
+    "mobile": {
+      "id": "mobile",
+      "label": "Mobile",
+      "maxWidth": 767
+    }
+  },
+  "tokens": {
+    "brand": {
+      "id": "brand",
+      "kind": "other",
+      "name": "brand",
+      "value": "#204060",
+      "modes": {}
+    }
+  }
+}

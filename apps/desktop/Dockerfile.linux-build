@@ -1,0 +1,52 @@
+# Builds the Linux desktop app (AppImage and .deb) and the Linux Engine executable from
+# the repository this file is in. Run it through scripts/build-linux-in-docker.sh, which
+# passes the repository as the build context and copies the results out.
+#
+# Everything happens in `docker build`: no container is run, nothing is mounted, and no
+# extra privileges are needed. The architecture is the one of the machine that builds.
+#
+# Ubuntu 22.04 on purpose: the app runs on every system with this glibc or a newer one,
+# and it is the oldest release that has WebKitGTK 4.1, which Tauri 2 needs.
+FROM ubuntu:22.04 AS build
+
+ARG DEBIAN_FRONTEND=noninteractive
+# First line: the list from Tauri's prerequisites page for Debian and Ubuntu. Second:
+# what a bare image lacks for fetching the toolchains and for the bundlers (unzip for
+# Bun's installer, xdg-utils because the AppImage carries xdg-open).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev \
+      libayatana-appindicator3-dev librsvg2-dev \
+      ca-certificates pkg-config unzip xz-utils git xdg-utils \
+ && rm -rf /var/lib/apt/lists/*
+
+ARG RUST_TOOLCHAIN=stable
+ARG BUN_VERSION=1.5.0
+RUN curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs \
+      | sh -s -- -y --profile minimal --default-toolchain "${RUST_TOOLCHAIN}" \
+ && curl -fsSL https://bun.sh/install | bash -s "bun-v${BUN_VERSION}"
+
+# The AppImage tools are AppImages themselves and would mount themselves with FUSE,
+# which an unprivileged build has not got; this makes them unpack and run instead.
+ENV PATH=/root/.cargo/bin:/root/.bun/bin:$PATH \
+    APPIMAGE_EXTRACT_AND_RUN=1 \
+    CI=true
+
+WORKDIR /src
+COPY . .
+
+RUN bun install --frozen-lockfile
+# The Engine embeds both, so they come first.
+RUN bun run --cwd apps/editor build && bun run --cwd apps/canvas build
+RUN bun apps/desktop/scripts/prepare-sidecar.ts --rebuild
+RUN bun run --cwd apps/desktop tauri build --bundles appimage,deb
+
+RUN mkdir /out \
+ && cp target/release/bundle/appimage/*.AppImage target/release/bundle/deb/*.deb /out/ \
+ && case "$(uname -m)" in aarch64|arm64) arch=arm64 ;; *) arch=x64 ;; esac \
+ && cp apps/engine/dist/pagestead "/out/pagestead-linux-${arch}" \
+ && cd /out && sha256sum * > SHA256SUMS
+
+# Only the results, so `--output` writes just these files.
+FROM scratch AS artifacts
+COPY --from=build /out/ /

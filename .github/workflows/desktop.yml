@@ -1,0 +1,98 @@
+name: Desktop
+
+# Builds the desktop app (the shell plus the Engine it starts) for every system.
+# Nothing is signed: Windows SmartScreen and macOS Gatekeeper will warn on first start
+# until signing is set up.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows-x64
+            os: windows-latest
+            target: x86_64-pc-windows-msvc
+          # An older Ubuntu on purpose: the app then runs on every system with this
+          # glibc or a newer one.
+          - name: linux-x64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+          # Arm runners are free for public repositories only.
+          - name: linux-arm64
+            os: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+          - name: macos-arm64
+            os: macos-latest
+            target: aarch64-apple-darwin
+          # Built on the Apple silicon runner: Rust and Bun both cross-compile to Intel.
+          - name: macos-x64
+            os: macos-latest
+            target: x86_64-apple-darwin
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: desktop-${{ matrix.target }}
+
+      # The list from Tauri's prerequisites page for Debian and Ubuntu.
+      - name: Linux system packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev
+
+      - run: bun install --frozen-lockfile
+
+      # The Engine embeds both, so they come first.
+      - name: Build the Studio and the canvas
+        run: |
+          bun run --cwd apps/editor build
+          bun run --cwd apps/canvas build
+
+      - name: Build the Engine for ${{ matrix.target }}
+        run: bun apps/desktop/scripts/prepare-sidecar.ts --rebuild --target ${{ matrix.target }}
+
+      - name: Build the app
+        run: bun run --cwd apps/desktop tauri build --target ${{ matrix.target }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pagestead-studio-${{ matrix.name }}
+          if-no-files-found: error
+          path: |
+            target/${{ matrix.target }}/release/bundle/**/*.exe
+            target/${{ matrix.target }}/release/bundle/**/*.msi
+            target/${{ matrix.target }}/release/bundle/**/*.AppImage
+            target/${{ matrix.target }}/release/bundle/**/*.deb
+            target/${{ matrix.target }}/release/bundle/**/*.rpm
+            target/${{ matrix.target }}/release/bundle/**/*.dmg
+            target/${{ matrix.target }}/release/bundle/macos/*.app/**
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pagestead-engine-${{ matrix.name }}
+          if-no-files-found: error
+          path: apps/desktop/src-tauri/binaries/pagestead-*

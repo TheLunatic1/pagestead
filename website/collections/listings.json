@@ -1,0 +1,48 @@
+{
+  "name": "Listings",
+  "singular": "Listing",
+  "titleField": "title",
+  "sort": "title",
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "kind",
+      "type": "select",
+      "required": true,
+      "options": [
+        "pack",
+        "template"
+      ]
+    },
+    {
+      "name": "summary",
+      "type": "longtext"
+    },
+    {
+      "name": "author",
+      "type": "text"
+    },
+    {
+      "name": "source",
+      "type": "text",
+      "label": "Address of its zip or Git repository",
+      "required": true
+    },
+    {
+      "name": "picture",
+      "type": "image"
+    },
+    {
+      "name": "needs",
+      "type": "text"
+    },
+    {
+      "name": "body",
+      "type": "richtext"
+    }
+  ]
+}

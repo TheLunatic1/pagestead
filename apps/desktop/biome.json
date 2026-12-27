@@ -1,0 +1,7 @@
+{
+  "root": false,
+  "extends": "//",
+  "files": {
+    "includes": ["**", "!dist", "!src-tauri/gen", "!src-tauri/binaries", "!src-tauri/icons"]
+  }
+}

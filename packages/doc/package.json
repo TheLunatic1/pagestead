@@ -1,0 +1,16 @@
+{
+  "name": "@pagestead/doc",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pagestead/schema": "workspace:*",
+    "fractional-indexing": "^4.0.0",
+    "marked": "^18.4.4",
+    "zod": "^4.6.7"
+  }
+}

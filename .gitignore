@@ -1,0 +1,15 @@
+node_modules/
+dist/
+target/
+.cms/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+coverage/
+playwright-report/
+test-results/
+apps/desktop/src-tauri/gen/
+e2e/.library-out/
+website/public/try/

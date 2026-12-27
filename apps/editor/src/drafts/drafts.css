@@ -1,0 +1,309 @@
+.drafts-count {
+  min-width: 16px;
+  padding: 0 5px;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-accent);
+  color: #1a0d00;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+.draft-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: color-mix(in oklab, var(--ui-accent) 16%, var(--ui-bg-1));
+  border-bottom: 1px solid var(--ui-line);
+  color: var(--ui-text);
+  font-size: 12px;
+}
+.draft-banner > span {
+  margin-inline-end: auto;
+}
+.drafts {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  background: var(--ui-bg-0);
+  color: var(--ui-text);
+  font: var(--ui-font-size) / 1.4 var(--ui-font);
+}
+.drafts h2,
+.drafts h3,
+.drafts p,
+.drafts ul,
+.drafts figure {
+  margin: 0;
+}
+.drafts h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.drafts-side {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-height: 0;
+  background: var(--ui-bg-1);
+  border-inline-end: 1px solid var(--ui-line);
+}
+.drafts-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 8px 0 14px;
+}
+.drafts-new {
+  display: grid;
+  gap: 6px;
+  padding: 0 12px 12px;
+  border-bottom: 1px solid var(--ui-line);
+}
+.drafts-list {
+  overflow-y: auto;
+}
+.drafts-list button,
+.drafts-page {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--ui-line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.drafts-list button:hover,
+.drafts-page:hover {
+  background: var(--ui-hover);
+}
+.drafts-list button[aria-pressed="true"],
+.drafts-page[aria-pressed="true"] {
+  background: var(--ui-hover);
+  box-shadow: inset 2px 0 var(--ui-accent);
+}
+.drafts-list button:focus-visible,
+.drafts-page:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: -2px;
+}
+.drafts-list b {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.drafts-list span {
+  color: var(--ui-text-3);
+  font-size: 11px;
+}
+.drafts-list .drafts-ready {
+  color: var(--ui-accent);
+}
+.drafts-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.drafts-merged {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ui-line);
+}
+.drafts-empty {
+  max-width: 420px;
+  margin: auto;
+  padding: 24px;
+}
+.drafts-empty h2 {
+  margin-bottom: 6px;
+  font-size: 17px;
+}
+.drafts-empty p,
+.drafts-wait,
+.drafts-note {
+  color: var(--ui-text-2);
+}
+.drafts-review {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.drafts-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 12px 6px 16px;
+  border-bottom: 1px solid var(--ui-line);
+}
+.drafts-about {
+  min-width: 0;
+  margin-inline-end: auto;
+}
+.drafts-request {
+  color: var(--ui-accent);
+}
+.drafts .drafts-note {
+  max-height: 96px;
+  padding: 10px 16px;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--ui-line);
+  white-space: pre-line;
+}
+.drafts .drafts-wait {
+  margin: auto;
+}
+.drafts-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 216px minmax(0, 1fr);
+  min-height: 0;
+}
+.drafts-changes {
+  overflow-y: auto;
+  border-inline-end: 1px solid var(--ui-line);
+}
+.drafts-changes h3,
+.drafts-changes > p {
+  padding: 12px 14px 6px;
+}
+.drafts-changes ul {
+  padding: 0 14px 10px;
+  color: var(--ui-text-2);
+  font-size: 12px;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.drafts-changes li {
+  padding: 2px 0;
+}
+.drafts-page {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 8px 14px;
+}
+.drafts-page code {
+  grid-row: 2;
+  overflow: hidden;
+  color: var(--ui-text-3);
+  font: 400 11px var(--ui-font-mono);
+  text-overflow: ellipsis;
+}
+.drafts-state {
+  color: var(--ui-text-3);
+  font-size: 11px;
+}
+.drafts-state[data-state="added"] {
+  color: var(--ui-accent);
+}
+.drafts-look {
+  display: grid;
+  grid-template-rows: 40px minmax(0, 1fr);
+  min-width: 0;
+}
+.drafts-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+}
+.drafts-compare {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+}
+.drafts-compare figcaption {
+  height: 28px;
+  line-height: 28px;
+}
+.drafts-frame {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--ui-radius);
+  box-shadow: 0 0 0 1px var(--ui-line-strong);
+}
+.drafts-frame p {
+  place-self: center;
+  color: var(--ui-text-3);
+}
+.drafts-frame iframe {
+  display: block;
+  border: 0;
+  background: #fff;
+  transform-origin: 0 0;
+}
+.drafts-conflicts {
+  max-height: 40vh;
+  margin: 0;
+  padding: 0 0 0 18px;
+  overflow-y: auto;
+}
+.agent-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--ui-line);
+}
+.agent-row b {
+  font-weight: 500;
+}
+.agent-row .settings-hint {
+  grid-row: 2;
+}
+
+.agent-row button {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+.agent-new {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px auto;
+  gap: 6px;
+  margin-top: 10px;
+}
+.agent-key {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--ui-accent);
+  border-radius: var(--ui-radius);
+}
+.agent-key > .ui-btn {
+  justify-self: end;
+}
+.agent-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+}
+.agent-setup pre {
+  grid-column: 1 / -1;
+  max-height: 150px;
+  margin: 0;
+  padding: 8px 10px;
+  overflow: auto;
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg-0);
+  font: 400 11px / 1.5 var(--ui-font-mono);
+  user-select: all;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.studio:has(> .draft-banner) {
+  grid-template-rows: auto 44px minmax(0, 1fr) 24px;
+}

@@ -1,0 +1,296 @@
+:root {
+  --bg: #0f0f0f;
+  --raised: #181818;
+  --line: #2a2a2a;
+  --text: #ffffff;
+  --muted: #9a9a9a;
+  --accent: #ff7500;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font:
+    14px / 1.45 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 640px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 48px 32px 24px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: -12px;
+  padding: 14px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+form[hidden] {
+  display: none;
+}
+
+label,
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  user-select: text;
+  cursor: text;
+}
+
+input::placeholder {
+  color: #6a6a6a;
+}
+
+input:disabled {
+  opacity: 0.5;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.action {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 16px;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+}
+
+.action:hover:enabled {
+  background: #202020;
+  border-color: #3a3a3a;
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0f0f0f;
+  font-weight: 600;
+}
+
+.primary:hover:enabled {
+  background: #ff8a26;
+  border-color: #ff8a26;
+}
+
+section {
+  flex: 1;
+  min-height: 0;
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+ul:empty {
+  display: none;
+}
+
+li {
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--line);
+}
+
+li:first-child {
+  border-top: 0;
+}
+
+li:hover {
+  background: var(--raised);
+}
+
+.site {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  text-align: left;
+  padding: 11px 14px;
+}
+
+.site .name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site .when {
+  color: var(--muted);
+  font-size: 12px;
+  align-self: center;
+}
+
+.site .path {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+li.missing .name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.forget {
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: 16px;
+  opacity: 0;
+}
+
+.forget:focus-visible,
+.forget:hover {
+  opacity: 1;
+  color: var(--text);
+}
+
+li:hover .forget {
+  opacity: 1;
+}
+
+#empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+#status {
+  margin: 0;
+  min-height: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#status.error {
+  color: #ff8a80;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+#status.busy::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #status.busy::before {
+    animation: none;
+  }
+  .action {
+    transition: none;
+  }
+}

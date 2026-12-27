@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "Design fixture",
+  "settings": {
+    "classOrder": [
+      "card",
+      "btn"
+    ],
+    "darkMode": "manual",
+    "fonts": [
+      {
+        "catalogId": "inter",
+        "faces": [
+          {
+            "file": "inter-latin-wght-normal.woff2",
+            "format": "woff2",
+            "style": "normal",
+            "weight": "100 900"
+          }
+        ],
+        "fallback": "sans-serif",
+        "family": "Inter",
+        "license": "OFL-1.1",
+        "source": "catalog"
+      }
+    ],
+    "themePreset": "fjord",
+    "tokenGroups": {
+      "brand": "Brand"
+    },
+    "tokenOrder": [
+      "space-4",
+      "brand"
+    ]
+  },
+  "breakpoints": [
+    {
+      "id": "base",
+      "label": "Desktop"
+    },
+    {
+      "id": "tablet",
+      "label": "Tablet",
+      "maxWidth": 991
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile",
+      "maxWidth": 767
+    }
+  ]
+}

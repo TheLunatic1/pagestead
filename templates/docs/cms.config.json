@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "name": "Docs",
+  "settings": {
+    "template": "docs",
+    "themePreset": "terminal"
+  },
+  "breakpoints": [
+    {
+      "id": "base",
+      "label": "Desktop"
+    },
+    {
+      "id": "tablet",
+      "label": "Tablet",
+      "maxWidth": 991
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile",
+      "maxWidth": 767
+    }
+  ]
+}

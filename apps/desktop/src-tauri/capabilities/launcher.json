@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "launcher",
+  "description": "The start window may list, open, clone and forget sites. Site windows are named by no capability and can call nothing.",
+  "windows": ["launcher"],
+  "permissions": [
+    "allow-recent-sites",
+    "allow-forget-recent",
+    "allow-open-site-folder",
+    "allow-new-site",
+    "allow-open-recent",
+    "allow-clone-site"
+  ]
+}

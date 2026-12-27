@@ -1,0 +1,21 @@
+{
+  "name": "@pagestead/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "launcher": "bun scripts/build-launcher.ts",
+    "sidecar": "bun scripts/prepare-sidecar.ts",
+    "dev": "bun scripts/prepare-sidecar.ts && tauri dev",
+    "build": "bun scripts/prepare-sidecar.ts --rebuild && tauri build",
+    "build:debug": "bun scripts/prepare-sidecar.ts && tauri build --debug --no-bundle",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0"
+  }
+}

@@ -1,0 +1,30 @@
+export const languageMessages = {
+  "lang.open": "Languages",
+  "lang.text": "The same site in other languages, each at an address of its own.",
+  "lang.main": "The site is written in",
+  "lang.add": "Add a language",
+  "lang.none":
+    "Choose a language to translate into. The design stays one: change it once and every language follows.",
+  "lang.progress": "{done} of {all}",
+  "lang.remove": "Remove {name}",
+  "lang.remove.title": "Remove {name}?",
+  "lang.remove.text": "Its {count} translations go with it. Undo brings them back.",
+  "lang.view": "Open {path}",
+  "lang.search": "Search texts",
+  "lang.missing": "Only what is missing",
+  "lang.ai": "Translate with AI",
+  "lang.ai.text":
+    "Translate the site into {name} ({code}): get what is missing with list_texts and put the translations in with translation.set, until nothing is missing. Write as a native speaker would, keep the tone of the site, and leave names as they are.",
+  "lang.done": "Everything here is translated.",
+  "lang.original": "The original is shown until there is a translation",
+  "lang.more": "Show more",
+  "lang.switch": "To let visitors change the language, add “Language links” from Navigation.",
+  "consent.title": "Cookie question",
+  "consent.on": "Ask before anything from other companies loads",
+  "consent.hint":
+    "Videos, maps and scripts from other sites, and scripts you pasted, wait until the visitor accepts. A link to #cookies asks again.",
+  "consent.text": "Question",
+  "consent.accept": "Yes button",
+  "consent.refuse": "No button",
+  "consent.link": "Page that says more, such as /privacy",
+} as const;

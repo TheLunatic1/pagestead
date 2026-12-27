@@ -1,0 +1,27 @@
+{
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/target",
+      "!**/.cms",
+      "!**/*.md",
+      "!**/fixtures",
+      "!templates",
+      "!website",
+      "!test-results",
+      "!playwright-report",
+      "!e2e/editor/perf-result.json",
+      "!e2e/.library-out"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
+  "linter": {
+    "rules": {
+      "recommended": true,
+      "style": { "noNonNullAssertion": "off" },
+      "suspicious": { "noExplicitAny": "off" }
+    }
+  }
+}

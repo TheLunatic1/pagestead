@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{entry.title}</title>
+<meta name="cms:page" content="listing">
+<meta name="cms:collection" content="listings">
+<meta name="description" content="{entry.summary}">
+<link rel="stylesheet" href="../../styles/tokens.css" data-cms>
+<link rel="stylesheet" href="../../styles/classes.css" data-cms>
+<link rel="stylesheet" href="[slug].page.css" data-cms>
+<meta property="og:image" content="/uploads/share.webp">
+<script>(()=>{const s=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};const t=()=>s("t-ut",new Date().toISOString().slice(11,16));addEventListener("DOMContentLoaded",()=>{t();setInterval(t,2e4)});try{new PerformanceObserver(l=>s("t-lcp",(l.getEntries().at(-1).startTime/1e3).toFixed(1)+"s")).observe({type:"largest-contentful-paint",buffered:true})}catch{}addEventListener("load",()=>setTimeout(()=>{const n=[...performance.getEntriesByType("resource"),...performance.getEntriesByType("navigation")].reduce((a,r)=>a+(r.encodedBodySize||0),0);if(n)s("t-kb",Math.round(n/1024)+"kB")},400))})()</script>
+</head>
+<body data-n="f7c2lvllcf">
+  <x-site-header data-n="1schhbjbvhq"></x-site-header>
+  <main data-n="2cp3xyv2myl">
+    <section data-n="22qfyjmta1a" class="page-top listing-page">
+      <div data-n="e3u7bmv7qa" class="wrap">
+        <p data-n="1ucupdrvngo">
+          <a data-n="2c7oykemrub" class="pill pill-dark" href="/marketplace">Marketplace</a>
+        </p>
+        <div data-n="lwb0lvav3c" class="listing">
+          <div data-n="eq7y3ym4li" class="tcard-art art-flat">
+            <img data-n="1tfbqhu7tco" class="mcard-shot" alt="" height="900" width="1200" data-bind-src="entry.picture">
+          </div>
+          <div data-n="265gyuvvdta" class="listing-copy">
+            <h1 data-n="1y1mkzfb70g" class="h1-page">{entry.title}</h1>
+            <p data-n="1s6xoiyqky8" class="hero-lead">{entry.summary}</p>
+            <div data-n="2b8sct6lbi8" class="btns btns-left">
+              <a data-n="2891unimbnv" class="btn" data-bind-href="entry.source">Get it</a>
+            </div>
+            <dl data-n="xmivd0isni" class="facts-list">
+              <div data-n="mpyz3205mh">
+                <dt data-n="6mhznk51tj">Kind</dt>
+                <dd data-n="2996wem6olm">{entry.kind}</dd>
+              </div>
+              <div data-n="1p8dag3ta5s">
+                <dt data-n="2fxw7qg7nwv">Made by</dt>
+                <dd data-n="ji5cqh0l6z">{entry.author}</dd>
+              </div>
+              <div data-n="28p7r9lk6dt">
+                <dt data-n="1shee00ptgv">Needs</dt>
+                <dd data-n="150sr2pd3s">{entry.needs}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <div data-n="1ndata5iexw" class="doc" data-bind-cms:html="entry.body"></div>
+        <p data-n="1u3gm9hki75" class="side-note">In the Studio, open “Marketplace and packs” under the Add panel and install it from there.</p>
+      </div>
+    </section>
+  </main>
+  <x-site-footer data-n="pyjsjy946e"></x-site-footer>
+</body>
+</html>

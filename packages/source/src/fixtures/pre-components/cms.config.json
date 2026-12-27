@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Before components",
+  "breakpoints": [
+    {
+      "id": "base",
+      "label": "Desktop"
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile",
+      "maxWidth": 767
+    }
+  ]
+}

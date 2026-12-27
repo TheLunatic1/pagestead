@@ -1,0 +1,16 @@
+/* Brand palette. Edit here or in the Studio. */
+:root {
+  --brand: #7a4b2a;
+  --brand-ink: #fff8f0;
+  --space-2: 8px;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+[data-theme="dark"] {
+  --brand: #d9a066;
+  --brand-ink: #1b120b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0s; }
+}

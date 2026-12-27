@@ -1,0 +1,39 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces.woff2") format("woff2");
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.btn {
+  display: inline-block;
+  padding: var(--space-2) calc(var(--space-2) * 2);
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-radius: 999px;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+
+.card {
+  padding: 24px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'/>") no-repeat;
+}
+
+/* Images inside cards are full-bleed. */
+.card > img { width: 100%; }
+
+@media (max-width: 767px) {
+  .btn { display: block; }
+  .card > img { border-radius: 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}

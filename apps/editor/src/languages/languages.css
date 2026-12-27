@@ -1,0 +1,44 @@
+.lang-choose > span {
+  white-space: nowrap;
+}
+.lang-choose {
+  padding-bottom: 10px;
+}
+.lang-tools {
+  padding: 10px 0 6px;
+}
+.lang-group {
+  display: grid;
+  gap: 8px;
+}
+.lang-group h3 {
+  margin: 8px 0 0;
+  color: var(--ui-text-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+.lang-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.lang-row p {
+  max-height: 12em;
+  margin: 0;
+  padding: 6px 0;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lang-field {
+  field-sizing: content;
+  width: 100%;
+  min-height: 30px;
+  max-height: 16em;
+  padding: 6px 10px;
+  color: var(--ui-text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}

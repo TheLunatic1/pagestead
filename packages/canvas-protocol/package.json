@@ -1,0 +1,20 @@
+{
+  "name": "@pagestead/canvas-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./runtime-key": "./src/runtime-key.ts"
+  },
+  "dependencies": {
+    "@pagestead/doc": "workspace:*",
+    "@pagestead/schema": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@pagestead/commands": "workspace:*",
+    "@pagestead/sdk": "workspace:*"
+  }
+}

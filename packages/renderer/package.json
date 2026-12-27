@@ -1,0 +1,26 @@
+{
+  "name": "@pagestead/renderer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./island": "./src/island.tsx"
+  },
+  "dependencies": {
+    "@pagestead/css": "workspace:*",
+    "@pagestead/doc": "workspace:*",
+    "@pagestead/schema": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@pagestead/commands": "workspace:*",
+    "@types/css-tree": "^3.2.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "css-tree": "^3.2.1",
+    "happy-dom": "^21.0.4"
+  }
+}

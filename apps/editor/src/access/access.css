@@ -1,0 +1,86 @@
+.access-form {
+  display: grid;
+  gap: 8px;
+}
+.access-form .ui-btn {
+  justify-self: end;
+  margin-top: 6px;
+}
+.access-hint {
+  margin: 0;
+  color: var(--ui-text-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.access-error {
+  margin: 0;
+  color: var(--ui-danger);
+  font-size: 12px;
+}
+.people-dialog {
+  width: min(560px, calc(100vw - 32px));
+}
+.people-invite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px auto;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.people-link {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--ui-accent);
+  border-radius: var(--ui-radius);
+}
+.people-link p {
+  margin: 4px 0 10px;
+  color: var(--ui-text-2);
+  font-size: 12px;
+}
+.people-link-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+.people-list {
+  max-height: 45vh;
+  margin: 14px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.people-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--ui-line);
+}
+.people-who {
+  display: grid;
+  min-width: 0;
+}
+.people-who strong {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+.people-who em,
+.people-who small,
+span.people-role {
+  color: var(--ui-text-2);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+}
+.people-who em {
+  margin-left: 6px;
+}
+.access-fields {
+  display: grid;
+  gap: 6px;
+}
+.access-note {
+  padding: 12px 10px;
+}

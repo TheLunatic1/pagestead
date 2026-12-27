@@ -1,0 +1,34 @@
+{
+  "name": "pagestead-monorepo",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "bun scripts/setup.ts",
+    "test": "vitest run && bun test .bun.test",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check": "bun run typecheck && bun run lint && bun run test",
+    "dev": "bun apps/engine/src/main.ts dev",
+    "evals": "bun apps/engine/evals/run.ts",
+    "build:engine": "bun apps/engine/build.ts",
+    "build:engine:all": "bun apps/engine/build.ts --target all",
+    "e2e": "playwright test",
+    "e2e:parity": "playwright test --project=parity",
+    "desktop:dev": "bun run --cwd apps/desktop dev",
+    "desktop:build": "bun run --cwd apps/desktop build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@types/bun": "^1.5.0",
+    "fast-check": "^5.0.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

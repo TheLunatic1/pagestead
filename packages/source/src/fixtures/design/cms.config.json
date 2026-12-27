@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "name": "Design fixture",
+  "settings": {
+    "classOrder": ["card", "btn"],
+    "darkMode": "manual",
+    "fonts": [
+      {
+        "family": "Inter",
+        "fallback": "sans-serif",
+        "source": "catalog",
+        "catalogId": "inter",
+        "license": "OFL-1.1",
+        "faces": [
+          { "file": "inter-latin-wght-normal.woff2", "weight": "100 900", "style": "normal", "format": "woff2" }
+        ]
+      }
+    ],
+    "themePreset": "fjord",
+    "tokenGroups": { "brand": "Brand" },
+    "tokenOrder": ["space-4", "brand"]
+  }
+}

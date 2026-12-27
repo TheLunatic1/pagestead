@@ -1,0 +1,38 @@
+export const formMessages = {
+  "forms.open": "Messages",
+  "forms.title": "Messages",
+  "forms.text": "What visitors sent with the forms of this site.",
+  "forms.all": "All forms",
+  "forms.spam": "Spam",
+  "forms.none": "This site has no forms yet. Add one from the Add panel; it works right away.",
+  "forms.empty": "Nothing here yet.",
+  "forms.pick": "Select a message to read it.",
+  "forms.more": "Show older",
+  "forms.export": "Download",
+  "forms.from": "Sent from {page}",
+  "forms.reply": "Reply",
+  "forms.unread": "Mark as unread",
+  "forms.isSpam": "Spam",
+  "forms.notSpam": "Not spam",
+  "forms.delete": "Delete",
+  "forms.delete.title": "Delete this message?",
+  "forms.delete.text": "It is gone for good: messages are not part of the site's versions.",
+  "forms.noEngine":
+    "Messages need the Engine, which takes what visitors send. This demo runs without one.",
+  "forms.noMail":
+    "Nobody can be emailed yet: the server has no mail server set up (CMS_SMTP_URL). Messages are kept here all the same.",
+  "forms.section": "Form",
+  "forms.section.text": "What visitors send arrives under Messages.",
+  "forms.name": "Name",
+  "forms.notify": "Email to",
+  "forms.notify.placeholder": "you@example.com, …",
+  "forms.notify.hint":
+    "Kept in the site's files, so everybody who can read the repo can read them.",
+  "forms.success": "Then show",
+  "forms.success.plain": "A thank-you message",
+  "forms.message": "Saying",
+  "forms.message.placeholder": "Your message has been sent.",
+  "forms.url": "Server that takes messages",
+  "forms.url.hint":
+    "Only for a site on static hosting, which cannot take messages itself: the address of the server where this Studio runs.",
+} as const;

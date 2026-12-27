@@ -1,0 +1,24 @@
+{
+  "name": "@pagestead/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./import-html": "./src/import-html.ts"
+  },
+  "dependencies": {
+    "@pagestead/commands": "workspace:*",
+    "@pagestead/doc": "workspace:*",
+    "@pagestead/schema": "workspace:*",
+    "@pagestead/source": "workspace:*",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "parse5": "^8.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@pagestead/sync": "workspace:*",
+    "@modelcontextprotocol/client": "^2.6.0"
+  }
+}

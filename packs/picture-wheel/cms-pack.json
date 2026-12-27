@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "id": "picture-wheel",
+  "name": "Picture wheel",
+  "description": "Pictures on a wheel that turns as the page is scrolled, each with its name beside it. Made of CSS alone, with no 3D library.",
+  "author": "Pagestead",
+  "version": "1.0"
+}

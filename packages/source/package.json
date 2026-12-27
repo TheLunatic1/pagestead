@@ -1,0 +1,21 @@
+{
+  "name": "@pagestead/source",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pagestead/doc": "workspace:*",
+    "@pagestead/schema": "workspace:*",
+    "fractional-indexing": "^4.0.0",
+    "parse5": "^8.1.1",
+    "postcss": "^8.5.35",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@pagestead/commands": "workspace:*"
+  }
+}

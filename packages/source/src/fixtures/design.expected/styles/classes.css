@@ -1,0 +1,34 @@
+a:hover {
+  color: var(--brand);
+}
+body {
+  color: #111;
+  font-family: var(--font-body);
+}
+h1 {
+  font-size: 3rem;
+}
+.btn {
+  padding: var(--space-4);
+}
+.card {
+  border-radius: var(--radius);
+}
+.h1 {
+  font-weight: 800;
+}
+
+@media (max-width: 767px) {
+  h1 {
+    font-size: 2rem;
+  }
+  .btn {
+    padding: 8px;
+  }
+}
+
+/* cms:custom */
+/* Base element styles are bare type selectors; classes start with a dot. */
+
+h1 > em { font-style: normal }
+ul li { margin: 0 }

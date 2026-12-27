@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pagestead documentation</title>
+<meta name="cms:page" content="docs">
+<meta name="description" content="How to make a site with Pagestead: placing things, files, content, AI, code and putting it online.">
+<link rel="stylesheet" href="../styles/tokens.css" data-cms>
+<link rel="stylesheet" href="../styles/classes.css" data-cms>
+<link rel="stylesheet" href="docs.page.css" data-cms>
+<meta property="og:image" content="/uploads/share.webp">
+<script>(()=>{const s=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};const t=()=>s("t-ut",new Date().toISOString().slice(11,16));addEventListener("DOMContentLoaded",()=>{t();setInterval(t,2e4)});try{new PerformanceObserver(l=>s("t-lcp",(l.getEntries().at(-1).startTime/1e3).toFixed(1)+"s")).observe({type:"largest-contentful-paint",buffered:true})}catch{}addEventListener("load",()=>setTimeout(()=>{const n=[...performance.getEntriesByType("resource"),...performance.getEntriesByType("navigation")].reduce((a,r)=>a+(r.encodedBodySize||0),0);if(n)s("t-kb",Math.round(n/1024)+"kB")},400))})()</script>
+</head>
+<body data-n="2bm3o8496ez">
+  <x-site-header data-n="v4bh9k4rti"></x-site-header>
+  <main data-n="203tj8pin48">
+    <section data-n="1d0efyryszm" class="page-top">
+      <div data-n="1ybh6gafm5w" class="wrap doc-top">
+        <p data-n="293z3fmqzqb" class="pill">Documentation</p>
+        <h1 data-n="yap9zae7a3" class="h1-page">How it works</h1>
+      </div>
+      <div data-n="1ya5k7kl5ps" class="wrap doc-grid">
+        <nav data-n="1kyca5v7kij" class="doc-side" aria-label="On this page">
+          <a data-n="sy395x74uj" href="#start">Getting started</a><a data-n="tdp4ebichy" href="#edit">Placing things</a><a data-n="1fwfzvt1r1e" href="#files">How sites are stored</a><a data-n="gk0i25ttl3" href="#content">Content</a><a data-n="1f9kgrzzmuo" href="#ai">Working with AI</a><a data-n="1rg4us7gzxb" href="#code">Code</a><a data-n="1y0r6pv0niu" href="#deploy">Putting it online</a><a data-n="1gre6dhyrty" href="#backup">Backups</a>
+        </nav>
+        <div data-n="1x18lujzheb" class="doc">
+          <h2 data-n="1zl09v6expk" id="start">Getting started</h2>
+          <p data-n="1x8jc04emkw">Download the program and open it. It asks for a folder: each site is one folder. Choose a template or a blank page and you are in the Studio.</p>
+          <ul data-n="12bafyum115">
+            <li data-n="uu4t5pz1nj"><strong data-n="x53arz4s1f">Left:</strong> pages, layers, and the Add panel with everything you can place.</li>
+            <li data-n="2eok6facy0p"><strong data-n="1x67g59u6cd">Middle:</strong> your page, as visitors see it. Click a thing to select it, double-click a text to write.</li>
+            <li data-n="rz02syewi6"><strong data-n="1d0q7mdeiya">Right:</strong> the look of what is selected: size, spacing, color, text, motion.</li>
+          </ul>
+          <p data-n="haqssb79ao">Prefer a terminal? The same program is a command:</p>
+          <pre data-n="dh1hgu9x53"><code data-n="4ufs3gkczw">pagestead dev my-site</code></pre>
+          <h2 data-n="ophu3n9lit" id="edit">Placing things</h2>
+          <p data-n="zzuvv3h3z6">Drag an element from the Add panel and drop it anywhere in a section. Lines appear when it lines up with something else. Drag the bottom edge of a section to make it taller.</p>
+          <h3 data-n="154xduzo79q">Phones and tablets</h3>
+          <p data-n="oyig3biykl">Switch the screen size above the page. What you arranged for a wide screen is stacked for a phone in reading order. Anything you then move on the phone stays as you put it, without changing the wide layout.</p>
+          <h3 data-n="2gie8731cfy">Colors and fonts</h3>
+          <p data-n="1173hwipn13">The Theme panel has the colors, fonts and spacing of the whole site. Change one there and every place that uses it follows, in light and dark.</p>
+          <h2 data-n="if4p7sizqj" id="files">How sites are stored</h2>
+          <p data-n="2712cnnoac1">A site is a normal folder, and a Git repo if you want history.</p>
+          <pre data-n="83w9sx93ra"><code data-n="10nee94gv49">pages/index.page.html     a page
+pages/index.page.css      how that page looks
+styles/classes.css        styles shared by all pages
+styles/tokens.css         colors, fonts, spacing
+content/posts/hello.md    an entry of a collection
+code/components/*.tsx     React components
+public/uploads/           your pictures</code></pre>
+          <p data-n="ufvce9mpeg">Edit any of these in another program while the Studio is open and the page changes as you save. “Save version” in the Studio makes a Git commit.</p>
+          <h2 data-n="1f4uz7usy1x" id="content">Content</h2>
+          <p data-n="25suvofj4ik">A collection is a list of things of one kind: posts, projects, dishes. Give it fields, add entries, and drop a list on a page to show them. A page can also be made once and used for every entry.</p>
+          <p data-n="1og8of604sz">To use the entries in an app or another site, open the collection in its settings. They are then at <code data-n="2568unrdzfy">/_content/posts.json</code>.</p>
+          <h2 data-n="1juu15fi8r3" id="ai">Working with AI</h2>
+          <h3 data-n="8cm5b5rd4g">In the Studio</h3>
+          <p data-n="y86ls08dax">Open the AI panel and choose who answers: a provider you have a key for, a model on your own computer, or a coding agent that is installed. Drag anything from the page into the chat to talk about exactly that.</p>
+          <h3 data-n="2a6sfbasl3w">From your own agent</h3>
+          <p data-n="k9dh0svqyd">Pagestead is an MCP server. Make a key under Settings, Agents, and give your agent the address it shows, or let the agent start it:</p>
+          <pre data-n="2ehu8t8h1xs"><code data-n="e5hdayweo">pagestead mcp my-site</code></pre>
+          <p data-n="17y552d6sus">A key can be read-only, limited to drafts, or allowed on the live site. In a draft, an agent works on a copy that you look at and merge. Code written by an AI does not run on your site until you allow it.</p>
+          <h2 data-n="8x7m0wepeo" id="code">Code</h2>
+          <p data-n="18vkdthatdk">A React component is a file in <code data-n="1vjsprvyyz8">code/components</code>. It appears in the Add panel, and what it describes with <code data-n="1yve8nx0iz0">defineProps</code> becomes controls in the Studio.</p>
+          <pre data-n="2ctikzb9i85"><code data-n="7j81q9w4wg">import { defineProps } from "@pagestead/sdk";
+
+export const props = defineProps({
+  title: { type: "text", default: "Hello" },
+});
+
+export default function Hello({ title }) {
+  return &lt;h2>{title}&lt;/h2>;
+}</code></pre>
+          <p data-n="14mg9yq752e">Server functions live in <code data-n="pnltfmk3tw">code/functions</code>: <code data-n="2arflwwk3vh">contact.ts</code> answers at <code data-n="ag016p0kh5">/api/contact</code>. npm packages can be added in the Code panel. Pages without components ship no JavaScript.</p>
+          <h2 data-n="sc9enz4ssk" id="deploy">Putting it online</h2>
+          <h3 data-n="i7rb17m4at">As files</h3>
+          <p data-n="215h0axotta">For Vercel, Netlify, Cloudflare, GitHub Pages and any web server:</p>
+          <pre data-n="yj8hpmosaw"><code data-n="1tprkjxo2os">pagestead build my-site --target static --out dist</code></pre>
+          <p data-n="6om84zkh05">Or switch on the static branch in the Studio: every Publish then puts the finished files on that branch of your Git repo, and your host picks them up.</p>
+          <h3 data-n="wg6z6z84cf">As a server</h3>
+          <p data-n="23t70en1urj">A shop, members, the form inbox and editing online need the program running. This writes a folder with a Dockerfile, a Compose file and the steps to follow:</p>
+          <pre data-n="21hn0mesgtw"><code data-n="eowi2v26yi">pagestead build my-site --target server --out server</code></pre>
+          <p data-n="1k0yyb5v00">It works on Render, Railway, Fly.io and any Linux machine with Docker. Keep the folder <code data-n="23wsz6210y1">.cms</code> on a disk that survives restarts: orders, members and messages are in it. A host without a disk works too: set <code data-n="1cqh35l4qlb">CMS_DATABASE_URL</code> to a Postgres database and they are kept there.</p>
+          <h2 data-n="rvxnh1osj" id="backup">Backups</h2>
+          <p data-n="1qm92qyla6n">Copy the folder. That is the whole site. Push it to GitHub and the design, the content and every version are kept there as well. Orders, members and messages are in <code data-n="1pqwtvnwgv1">.cms</code>, which Git leaves out on purpose, so copy that folder from your server too.</p>
+        </div>
+      </div>
+    </section>
+    <div data-n="51c4ha0r5u" class="page-foot"></div>
+  </main>
+  <x-site-footer data-n="1irtshhcynx"></x-site-footer>
+</body>
+</html>

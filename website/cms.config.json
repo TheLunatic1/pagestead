@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "name": "Pagestead",
+  "settings": {
+    "darkMode": "manual",
+    "favicon": "/uploads/icon.svg",
+    "fonts": [
+      {
+        "faces": [
+          {
+            "file": "geist.woff2",
+            "format": "woff2",
+            "style": "normal",
+            "weight": "100 900"
+          }
+        ],
+        "fallback": "sans-serif",
+        "family": "Geist",
+        "license": "OFL-1.1",
+        "source": "upload"
+      },
+      {
+        "faces": [
+          {
+            "file": "geist-mono.woff2",
+            "format": "woff2",
+            "style": "normal",
+            "weight": "100 900"
+          }
+        ],
+        "fallback": "monospace",
+        "family": "Geist Mono",
+        "license": "OFL-1.1",
+        "source": "upload"
+      }
+    ],
+    "forms": {
+      "join": {
+        "message": "Thank you. We write when there is a new version, and not otherwise.",
+        "name": "Newsletter",
+        "newsletter": true
+      },
+      "submit": {
+        "message": "Thank you. We look at every submission by hand and write back to you.",
+        "name": "Marketplace submission"
+      }
+    },
+    "openCollections": [
+      "listings"
+    ],
+    "pageTransition": "fade",
+    "siteUrl": "https://pagestead.nratlabs.com"
+  },
+  "breakpoints": [
+    {
+      "id": "base",
+      "label": "Desktop"
+    },
+    {
+      "id": "tablet",
+      "label": "Tablet",
+      "maxWidth": 991
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile",
+      "maxWidth": 767
+    }
+  ]
+}

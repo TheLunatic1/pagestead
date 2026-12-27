@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "apps/desktop/src-tauri"]
+
+# Size matters more than peak speed: the wasm is downloaded by the editor.
+# `panic = "abort"` is added for the wasm build only, by crates/wasm-kit/build.ts.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+# Not `true`: wasm-bindgen needs the target_features section; build.ts drops the names.
+strip = "debuginfo"

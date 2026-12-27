@@ -1,0 +1,21 @@
+{
+  "name": "@pagestead/ai",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pagestead/commands": "workspace:*",
+    "@pagestead/doc": "workspace:*",
+    "@pagestead/library": "workspace:*",
+    "@pagestead/mcp": "workspace:*",
+    "@pagestead/schema": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@pagestead/sync": "workspace:*"
+  }
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+<meta name="cms:page" content="button">
+<meta name="cms:meta" content='{"cms:component":{"props":[{"label":"Label","name":"label","type":"text"},{"label":"Link","name":"link","type":"link"},{"label":"Spoken label","name":"spoken-label","type":"text"}],"slots":[],"variants":[{"group":"Style","id":"secondary","name":"Secondary","props":{}},{"group":"Style","id":"ghost","name":"Ghost","props":{}},{"group":"Style","id":"link","name":"Link","props":{}},{"group":"Size","id":"small","name":"Small","props":{}},{"group":"Size","id":"large","name":"Large","props":{}}]}}'>
+<link rel="stylesheet" href="../styles/tokens.css" data-cms>
+<link rel="stylesheet" href="../styles/classes.css" data-cms>
+<link rel="stylesheet" href="button.css" data-cms>
+</head>
+<body data-n="t3">
+  <a data-n="t2" href="#" data-bind-aria-label="props.spoken-label" data-bind-href="props.link"><cms-text data-bind-text="props.label">Get started</cms-text></a>
+</body>
+</html>

@@ -1,0 +1,17 @@
+[package]
+name = "wasm-kit"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+description = "Pure byte and string helpers shared by the browser editor, the server and the desktop shell."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ammonia = "4"
+image = { version = "0.25.6", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"

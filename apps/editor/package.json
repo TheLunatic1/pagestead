@@ -1,0 +1,51 @@
+{
+  "name": "@pagestead/editor",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@pagestead/canvas-protocol": "workspace:*",
+    "@pagestead/commands": "workspace:*",
+    "@pagestead/css": "workspace:*",
+    "@pagestead/doc": "workspace:*",
+    "@pagestead/library": "workspace:*",
+    "@pagestead/mcp": "workspace:*",
+    "@pagestead/renderer": "workspace:*",
+    "@pagestead/schema": "workspace:*",
+    "@pagestead/sync": "workspace:*",
+    "@pagestead/ui": "workspace:*",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@tanstack/react-virtual": "^3.15.4",
+    "cmdk": "^1.1.1",
+    "codemirror": "^6.0.2",
+    "dockview-react": "^8.11.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "happy-dom": "^21.0.4",
+    "vite": "^8.4.6"
+  }
+}

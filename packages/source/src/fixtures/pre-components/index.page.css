@@ -1,0 +1,12 @@
+[data-n="m1"] {
+  padding: 24px;
+}
+[data-n="w1"] {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  [data-n="m1"] {
+    padding: 8px;
+  }
+}

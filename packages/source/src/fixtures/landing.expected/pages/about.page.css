@@ -1,0 +1,18 @@
+[data-n="ab1"] {
+  color: var(--brand);
+  margin: 0 0 24px;
+}
+[data-n="ab1"]:hover {
+  color: black;
+}
+
+@media (max-width: 767px) {
+  [data-n="ab1"] {
+    margin: 0 0 12px;
+  }
+}
+
+/* cms:custom */
+@media (max-width: 767px) {
+  [data-n="ab3"] b { font-weight: 900; }
+}

@@ -1,0 +1,13 @@
+:root {
+  --brand: #0b6bcb; /* cms:token brand color */
+  --container: 1120px; /* cms:token container size */
+  --font-body: Inter, sans-serif; /* cms:token font-body font */
+  --plain: 1;
+  --radius: 8px; /* cms:token radius radius */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1); /* cms:token shadow-sm shadow */
+  --space-4: 16px; /* cms:token space-4 spacing */
+  --text-lg: 1.125rem; /* cms:token text-lg font-size */
+}
+[data-theme="dark"] {
+  --brand: #5aa9f5;
+}

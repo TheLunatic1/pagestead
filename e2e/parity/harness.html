@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Parity harness</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #fff;
+      }
+      /* The Studio's .stage-iframe, without the zoom transform. */
+      iframe {
+        display: block;
+        border: 0;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      // Stands where the Studio stands: it embeds the canvas app in a frame with the same
+      // sandbox attribute and answers its "ready" with the messages the Studio would send.
+      window.parity = {
+        frame: null,
+        received: [],
+        start(messages, width, height) {
+          const frame = document.createElement("iframe");
+          frame.title = "Canvas";
+          frame.setAttribute("sandbox", "allow-scripts");
+          frame.style.width = `${width}px`;
+          frame.style.height = `${height}px`;
+          const tag = messages[0].tag;
+          window.addEventListener("message", (event) => {
+            if (event.source !== frame.contentWindow) return;
+            const data = event.data;
+            if (!data || data.tag !== tag || !data.message) return;
+            this.received.push(data.message.type);
+            if (data.message.type === "ready")
+              for (const message of messages) frame.contentWindow.postMessage(message, "*");
+          });
+          frame.src = "/_canvas/";
+          document.body.append(frame);
+          this.frame = frame;
+        },
+        resize(width, height) {
+          this.frame.style.width = `${width}px`;
+          this.frame.style.height = `${height}px`;
+        },
+        post(message) {
+          this.frame.contentWindow.postMessage(message, "*");
+        },
+      };
+    </script>
+  </body>
+</html>

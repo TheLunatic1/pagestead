@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northwind Coffee &mdash; roasted in small batches</title>
+  <meta name="description" content="Single-origin beans, roasted weekly & shipped the next day.">
+  <meta property="og:title" content="Northwind Coffee">
+  <link rel="preconnect" href="https://fonts.example.com">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Northwind <Coffee>"}</script>
+</head>
+<body class="page">
+  <!-- Header -->
+  <header class="site-header">
+    <a href="/" class="logo"><img src="/logo.svg" alt=""></a>
+    <nav aria-label="Main">
+      <a href="/beans">Beans</a>
+      <a href="/about">About</a>
+      <a href="/visit" class="btn">Visit us</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <h1>Coffee, <em>roasted</em> this week.</h1>
+      <p>
+        We buy from four farms, roast on Tuesdays &amp; ship on Wednesdays.
+        No blends, no <abbr title="best before">BB</abbr> dates past 30&nbsp;days.
+      </p>
+      <a class="btn" href="/beans" data-bind-href="featured.url">Shop the roast</a>
+      <button type="button" class="btn" disabled>Sold out</button>
+      <c-hero3d beans="240" speed="slow"></c-hero3d>
+    </section>
+
+    <section class="card">
+      <h2>Brew guide</h2>
+      <pre>
+ratio   1 : 16
+water   94 °C
+time    3:30
+</pre>
+      <ul>
+        <li>Rinse the filter.</li>
+        <li>Bloom for <b>30</b> <i>seconds</i>.</li>
+        <li class="md:hidden w-1/2">Pour in circles.</li>
+      </ul>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <defs>
+          <linearGradient id="g"><stop offset="0" stop-color="#7a4b2a"/></linearGradient>
+        </defs>
+        <path d="M4 4h16v16H4z" fill="url(#g)"/>
+      </svg>
+    </section>
+
+    <form action="/subscribe" method="post">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required placeholder="you@example.com">
+      <textarea name="note" rows="3">
+Leave at the door.</textarea>
+      <button class="btn">Subscribe</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Northwind Coffee. <a href="/privacy">Privacy</a></p>
+  </footer>
+</body>
+</html>

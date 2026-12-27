@@ -1,0 +1,142 @@
+.form-section {
+  display: grid;
+  gap: 6px;
+  padding: 0 2px 4px;
+}
+.form-section .insp-note {
+  margin: 0;
+  padding: 0;
+}
+.form-section .ui-btn {
+  justify-self: start;
+  margin-top: 4px;
+}
+.msg-dialog {
+  top: 8vh;
+  width: min(1000px, calc(100vw - 32px));
+}
+.msg-body {
+  display: grid;
+  grid-template-columns: 170px minmax(200px, 300px) minmax(0, 1fr);
+  height: min(560px, 62vh);
+  border-top: 1px solid var(--ui-line);
+}
+.msg-body > nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px 8px 0 0;
+}
+.msg-folders,
+.msg-list {
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.msg-folders small {
+  color: var(--ui-accent-text, var(--ui-accent));
+}
+.msg-list {
+  padding: 8px;
+  border-right: 1px solid var(--ui-line);
+  border-left: 1px solid var(--ui-line);
+}
+.msg-item {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: none;
+  color: var(--ui-text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.msg-item:hover {
+  background: var(--ui-hover);
+}
+.msg-item[aria-current] {
+  background: var(--ui-accent-soft);
+}
+.msg-item:focus-visible {
+  outline: 1.5px solid var(--ui-accent);
+  outline-offset: -1px;
+}
+.msg-item > span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.msg-item strong,
+.msg-item em {
+  overflow: hidden;
+  font-style: normal;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.msg-item strong {
+  flex: 1;
+}
+.msg-item[data-unread] strong {
+  color: var(--ui-text);
+  font-weight: 650;
+}
+.msg-item em,
+.msg-item small,
+.msg-reader small {
+  color: var(--ui-text-3);
+  font-size: 11px;
+}
+.msg-item small {
+  flex: none;
+}
+.msg-reader {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 14px 4px 14px 18px;
+  overflow-y: auto;
+}
+.msg-reader header {
+  display: grid;
+  gap: 2px;
+}
+.msg-reader dl {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+.msg-reader dd {
+  margin: 4px 0 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.msg-reader footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+.msg-none {
+  padding: 24px 10px;
+  color: var(--ui-text-2);
+  text-align: center;
+}
+.msg-mail {
+  margin: 10px 0 0;
+}
+.msg-dialog a.ui-btn {
+  text-decoration: none;
+}

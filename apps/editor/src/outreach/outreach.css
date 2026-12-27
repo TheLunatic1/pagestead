@@ -1,0 +1,143 @@
+.out-dialog {
+  top: 7vh;
+  width: min(880px, calc(100vw - 32px));
+}
+.out-body,
+.out-editor {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  max-height: 68vh;
+  padding: 12px 4px 4px 0;
+  overflow-y: auto;
+}
+.out-bar,
+.out-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.out-bar > .ui-input,
+.out-line > .ui-input,
+.out-line > .ui-select {
+  flex: 1;
+  min-width: 0;
+}
+.out-list,
+.out-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.out-list > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 2px;
+  border-bottom: 1px solid var(--ui-line);
+}
+.out-list > li > :first-child {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: none;
+  color: var(--ui-text);
+  font: inherit;
+  text-align: left;
+}
+.out-list > li > button:first-child:hover {
+  background: var(--ui-hover);
+}
+.out-list strong {
+  font-weight: 500;
+}
+.out-list small {
+  color: var(--ui-text-2);
+}
+.out-list small[data-bad] {
+  color: var(--ui-danger);
+}
+.out-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.out-recipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.out-recipes button {
+  padding: 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  background: none;
+  color: var(--ui-text);
+  font: inherit;
+  text-align: left;
+}
+.out-recipes button:hover {
+  border-color: var(--ui-line-strong);
+  background: var(--ui-hover);
+}
+.out-steps {
+  gap: 8px;
+}
+.out-steps > li {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+}
+.out-steps header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.out-steps header strong {
+  flex: 1;
+  font-weight: 500;
+}
+.out-editor textarea,
+.out-write textarea {
+  padding: 8px 10px;
+  color: var(--ui-text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+.out-letter {
+  display: grid;
+  gap: 12px;
+}
+.out-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.out-columns iframe {
+  width: 100%;
+  height: min(560px, 60vh);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  background: #f4f4f4;
+}
+.out-write {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.out-write textarea {
+  flex: 1;
+  min-height: 200px;
+}
+@media (max-width: 800px) {
+  .out-columns {
+    grid-template-columns: 1fr;
+  }
+}

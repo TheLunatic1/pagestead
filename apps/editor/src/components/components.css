@@ -1,0 +1,222 @@
+/* Components designed in the Studio. Violet marks what belongs to a component, wherever
+   it shows: the panel, the banner, the Layers tree, the Inspector. */
+:root {
+  --cmp: #b692ff;
+  --cmp-soft: rgba(182, 146, 255, 0.14);
+}
+.cmp-head {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.cmp-head .ui-btn {
+  justify-content: center;
+  gap: 6px;
+}
+.cmp-hint {
+  margin: 0;
+  padding: 10px 12px 6px;
+  color: var(--ui-text-3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.cmp-heading {
+  margin: 14px 12px 0;
+}
+.cmp-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px 10px;
+  list-style: none;
+}
+.cmp-tile {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+}
+.cmp-place {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  background: #fff;
+  overflow: hidden;
+  cursor: grab;
+  transition: border-color var(--ui-fast) var(--ui-curve);
+}
+.cmp-place:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.cmp-place:focus-visible {
+  border-color: var(--cmp);
+  outline: none;
+}
+.cmp-place:hover:not(:disabled) {
+  border-color: var(--cmp);
+}
+.cmp-tile[data-current] .cmp-place {
+  border-color: var(--cmp);
+  box-shadow: 0 0 0 1px var(--cmp);
+}
+.cmp-thumb {
+  width: 100%;
+}
+.cmp-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 2px;
+  min-height: 24px;
+}
+.cmp-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--ui-text);
+}
+.cmp-uses {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--ui-text-3);
+}
+.cmp-meta .ui-icon-btn {
+  grid-row: 1 / span 2;
+}
+
+.cmp-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.cmp-stage > .stage-shell {
+  flex: 1;
+  min-height: 0;
+}
+.cmp-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--cmp);
+  background: linear-gradient(var(--cmp-soft), var(--cmp-soft)), var(--ui-bg-1);
+  color: var(--ui-text);
+}
+.cmp-banner-text {
+  display: grid;
+  flex: 1 1 220px;
+  min-width: 0;
+  line-height: 1.35;
+}
+.cmp-banner-text strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.cmp-banner-text span {
+  font-size: 11px;
+  color: var(--ui-text-2);
+}
+.cmp-banner-variants {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.cmp-banner-variants .ui-micro {
+  margin-right: 4px;
+  color: var(--ui-text-3);
+}
+.cmp-banner[data-variant]:not([data-variant=""]) {
+  border-bottom-width: 2px;
+}
+
+.cmp-insp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 8px;
+}
+.cmp-insp-head .ui-btn {
+  gap: 5px;
+}
+.cmp-chip {
+  flex: 0 1 auto;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: var(--ui-radius-pill);
+  background: var(--cmp-soft);
+  color: var(--cmp);
+  font-size: 11px;
+  font-weight: 600;
+}
+.cmp-master {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+.cmp-bound {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ui-text-2);
+}
+.cmp-offers {
+  flex-wrap: wrap;
+}
+.cmp-props-title {
+  margin: 6px 10px 0;
+  color: var(--ui-text-3);
+}
+.cmp-prop {
+  display: grid;
+  grid-template-columns: minmax(48px, auto) minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+.cmp-choices {
+  grid-column: 1 / -1;
+}
+.cmp-prop code {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  color: var(--cmp);
+}
+.cmp-prop .ui-micro {
+  color: var(--ui-text-3);
+}
+
+/* The Add panel has a tab more than its width holds: they go on in a second row. */
+.add-panel .ui-tabs {
+  flex-wrap: wrap;
+  height: auto;
+}
+.add-panel .ui-tabs__tab {
+  height: 30px;
+}
+
+/* Layers: an instance and its slots read as one thing that is not ordinary markup. */
+.layer[data-kind="component"] .layer-label,
+.layer[data-kind="component"] .layer-icon,
+.layer[data-kind="slot"] .layer-icon {
+  color: var(--cmp);
+}
+.layer[data-kind="slot"] .layer-label {
+  color: var(--ui-text-2);
+  font-style: italic;
+}

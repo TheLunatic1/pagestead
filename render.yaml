@@ -1,0 +1,36 @@
+# The product's website on Render: "New", "Blueprint", then this repo.
+#
+# The disk keeps what visitors leave: newsletter sign-ups, marketplace submissions,
+# statistics and accounts. The pages come from this repo: change them on your computer and
+# push. What is changed in the Studio of the live site is replaced by the next deploy.
+services:
+  - type: web
+    name: pagestead-website
+    runtime: docker
+    dockerfilePath: ./website/Dockerfile
+    dockerContext: .
+    # The smallest plan that is never put to sleep and may have a disk.
+    plan: starter
+    disk:
+      name: site-state
+      mountPath: /app/site/.cms
+      sizeGB: 1
+    domains:
+      - pagestead.nratlabs.com
+    envVars:
+      - key: PORT
+        value: "3000"
+      # Made by Render; the first person who opens /_studio/ signs in with it.
+      - key: CMS_TOKEN
+        generateValue: true
+      - key: CMS_ALLOWED_HOSTS
+        value: pagestead.nratlabs.com
+      - key: CMS_TRUST_PROXY
+        value: "1"
+      - key: CMS_STUDIO
+        value: "1"
+      # A mail server, to be told of submissions: smtps://user:password@smtp.example.com:465
+      - key: CMS_SMTP_URL
+        sync: false
+      - key: CMS_MAIL_FROM
+        sync: false

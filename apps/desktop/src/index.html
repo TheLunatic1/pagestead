@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Pagestead</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Pagestead</h1>
+        <p>A site is a folder on your computer. Open one, or start a new one.</p>
+      </header>
+
+      <div class="actions">
+        <button id="open" class="action primary" type="button">Open site folder…</button>
+        <button id="new" class="action" type="button">New site…</button>
+        <button id="clone" class="action" type="button" aria-expanded="false" aria-controls="clone-form">
+          Clone from Git URL…
+        </button>
+      </div>
+
+      <form id="clone-form" hidden>
+        <label for="clone-url">Address of the Git repository</label>
+        <div class="row">
+          <input
+            id="clone-url"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="https://example.com/you/site.git"
+          />
+          <button class="action primary" type="submit">Choose folder and clone</button>
+        </div>
+        <p class="hint">You choose where it goes next. The site gets a folder of its own there.</p>
+      </form>
+
+      <section aria-labelledby="recent-title">
+        <h2 id="recent-title">Recent sites</h2>
+        <ul id="recent"></ul>
+        <p id="empty" hidden>Sites you open will be listed here.</p>
+      </section>
+
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

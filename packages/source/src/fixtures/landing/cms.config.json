@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "siteName": "Northwind Coffee",
+  "breakpoints": [
+    { "id": "base", "label": "Desktop" },
+    { "id": "tablet", "label": "Tablet", "maxWidth": 991 },
+    { "id": "mobile", "label": "Mobile", "maxWidth": 767 },
+    { "id": "wide", "label": "Wide", "minWidth": 1440 }
+  ]
+}

@@ -1,0 +1,32 @@
+[data-n="ft"] {
+  background-color: #0a0a0a;
+  padding: 104px var(--gutter) 56px;
+}
+[data-n="ft-top"] {
+  display: grid;
+  gap: 48px 96px;
+  grid-template-columns: 1fr auto auto;
+}
+[data-n="ft-name"] {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 30px;
+  margin-bottom: 44px;
+}
+[data-n="ft-end"] {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  margin-top: 72px;
+  padding-top: 32px;
+}
+
+@media (max-width: 767px) {
+  [data-n="ft-top"] {
+    grid-template-columns: 1fr 1fr;
+  }
+  [data-n="ft-brand"] {
+    grid-column: 1 / -1;
+  }
+}

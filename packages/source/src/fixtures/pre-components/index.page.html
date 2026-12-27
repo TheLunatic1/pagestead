@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<meta name="cms:page" content="index">
+<link rel="stylesheet" href="../styles/tokens.css" data-cms>
+<link rel="stylesheet" href="../styles/classes.css" data-cms>
+<link rel="stylesheet" href="index.page.css" data-cms>
+</head>
+<body data-n="b1">
+  <main data-n="m1">
+    <h1 data-n="h1">Hello <em data-n="e1">there</em></h1>
+    <x-widget data-n="w1" label="Third-party element" variant="big"><span data-n="w2">inside</span></x-widget>
+    <div data-n="k1" data-kind="component" title="a node of kind component from before">
+      <p data-n="k2">kept</p>
+    </div>
+    <cms-slot data-n="s1" name="old">
+      <p data-n="s2">a slot node from before</p>
+    </cms-slot>
+    <c-counter data-n="c1" start="3"></c-counter>
+    <a data-n="a1" class="btn" href="/x" data-bind-href="site.url">Go</a>
+  </main>
+</body>
+</html>

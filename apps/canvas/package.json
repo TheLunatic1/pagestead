@@ -1,0 +1,27 @@
+{
+  "name": "@pagestead/canvas",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@pagestead/canvas-protocol": "workspace:*",
+    "@pagestead/css": "workspace:*",
+    "@pagestead/doc": "workspace:*",
+    "@pagestead/renderer": "workspace:*",
+    "@pagestead/schema": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,22 @@
+:root {
+  --color-accent: #ff7a0c; /* cms:token color-accent color */
+  --color-accent-text: #ff8b2b; /* cms:token color-accent-text color */
+  --color-bg: #000000; /* cms:token color-bg color */
+  --color-border: rgba(255, 255, 255, 0.12); /* cms:token color-border color */
+  --color-charcoal: #1e1e1e; /* cms:token color-charcoal color */
+  --color-chip: #2b2b2b; /* cms:token color-chip color */
+  --color-faint: rgba(255, 255, 255, 0.5); /* cms:token color-faint color */
+  --color-muted: rgba(255, 255, 255, 0.65); /* cms:token color-muted color */
+  --color-on-accent: #1a0d00; /* cms:token color-on-accent color */
+  --color-rise: #1c1c1c; /* cms:token color-rise color */
+  --color-surface: #1b1b1b; /* cms:token color-surface color */
+  --color-text: #ffffff; /* cms:token color-text color */
+  --font-body: "Geist", sans-serif; /* cms:token font-body font */
+  --font-heading: "Geist", sans-serif; /* cms:token font-heading font */
+  --font-mono: "Geist Mono", monospace; /* cms:token font-mono font */
+  --gutter: clamp(20px, 5.6vw, 80px); /* cms:token gutter size */
+  --radius: 10px; /* cms:token radius radius */
+  --radius-lg: 14px; /* cms:token radius-lg radius */
+  --radius-pill: 999px; /* cms:token radius-pill radius */
+  --section-y: clamp(104px, 14vw, 200px); /* cms:token section-y size */
+}
