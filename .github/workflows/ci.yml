@@ -29,12 +29,28 @@ jobs:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
       - run: bun install --frozen-lockfile
-      - name: Rust tests
-        run: cargo test --workspace
       # Everything a fresh clone needs and Git does not carry: the WebAssembly toolbox and
       # the canvas and Studio builds. The same command a person runs after cloning.
       - name: Build what a fresh clone lacks
         run: bun run setup
+      # The list from Tauri's prerequisites page for Debian and Ubuntu.
+      - name: Linux system packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev
+      # The desktop crate only compiles when the Engine it starts and its first page
+      # are there. Its tests do not start the Engine, so an empty file does.
+      - name: Rust tests
+        shell: bash
+        run: |
+          bun run --cwd apps/desktop launcher
+          mkdir -p apps/desktop/src-tauri/binaries
+          suffix=$([ "$RUNNER_OS" = Windows ] && echo .exe || true)
+          touch "apps/desktop/src-tauri/binaries/pagestead-$(rustc -vV | sed -n 's/^host: //p')$suffix"
+          cargo test --workspace
       - run: bun run check
 
   postgres:

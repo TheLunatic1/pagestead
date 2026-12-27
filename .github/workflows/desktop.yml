@@ -50,7 +50,7 @@ jobs:
           bun-version: 1.5.0
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: ${{ matrix.target }},wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
         with:
           key: desktop-${{ matrix.target }}
@@ -67,10 +67,8 @@ jobs:
       - run: bun install --frozen-lockfile
 
       # The Engine embeds both, so they come first.
-      - name: Build the Studio and the canvas
-        run: |
-          bun run --cwd apps/editor build
-          bun run --cwd apps/canvas build
+      - name: Build the toolbox, the Studio and the canvas
+        run: bun run setup
 
       - name: Build the Engine for ${{ matrix.target }}
         run: bun apps/desktop/scripts/prepare-sidecar.ts --rebuild --target ${{ matrix.target }}
