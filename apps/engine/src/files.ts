@@ -2,6 +2,7 @@ import {
   mkdir,
   readdir,
   readFile,
+  realpath,
   rename,
   rm,
   rmdir,
@@ -11,6 +12,15 @@ import {
 } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { isSiteFile, OWNED_DIRS, SITE_DIRS, SITE_FILES } from "@pagestead/source";
+
+/**
+ * The site folder with every link in its path followed. The bundler reports files that way,
+ * so whatever compares its paths with the folder must start from this one.
+ */
+export async function realDir(dir: string): Promise<string> {
+  const path = resolve(dir);
+  return realpath(path).catch(() => path);
+}
 
 /** Part of the name of every temporary file `writeAtomic` creates. */
 export const TMP_MARK = ".cms-tmp-";

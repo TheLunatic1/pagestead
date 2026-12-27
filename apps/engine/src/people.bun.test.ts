@@ -300,8 +300,12 @@ test("an HTML file in public/ is a page like the others, an uploaded one never i
     );
   expect(await policy("/demo/index.html")).not.toContain("sandbox");
   expect(await policy("/demo/index.html", owner)).toContain("sandbox");
-  for (const path of ["/uploads/index.html", "/UPLOADS/index.html", "/%75ploads/index.html"])
-    expect((await policy(path)) ?? "sandbox").toContain("sandbox");
+  for (const path of ["/uploads/index.html", "/UPLOADS/index.html", "/%75ploads/index.html"]) {
+    // Where capitals make another folder, there is nothing at the second address.
+    const response = await fetch(run.url + path);
+    if (response.status === 404) expect(path).toContain("UPLOADS");
+    else expect(response.headers.get("content-security-policy") ?? "sandbox").toContain("sandbox");
+  }
   const folder = await fetch(`${run.url}/demo/?a=1`);
   expect(folder.url).toBe(`${run.url}/demo/index.html?a=1`);
   expect(await folder.text()).toContain("Hello");

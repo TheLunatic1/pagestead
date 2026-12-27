@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { type BundleProblem, heldFiles, untrustedCode } from "../components/index.ts";
+import { realDir } from "../files.ts";
 import { createFunctions } from "./core.ts";
 
 export const FUNCTION_DIR = "code/functions";
@@ -83,11 +84,12 @@ const ENTRY = "cms-functions-entry";
  * runs after `functions(services)` is defined, which makes the set.
  */
 export async function bundleFunctions(
-  dir: string,
+  siteDir: string,
   files: readonly FunctionFile[],
   glue: string,
   target: "bun" | "node" | "browser" = "bun",
 ): Promise<FunctionBundle> {
+  const dir = await realDir(siteDir);
   const entry = `const createFunctions = ${createFunctions.toString()};
 const modules = {${files
     .map(

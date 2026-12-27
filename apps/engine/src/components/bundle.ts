@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { realDir } from "../files.ts";
 import type { NamedComponent } from "./naming.ts";
 import { SDK_SOURCE, SHIMMED, shimSource } from "./shims.ts";
 import { untrustedCode } from "./untrusted.ts";
@@ -135,11 +136,12 @@ function problemsOf(
  * Nothing is written to disk; the caller decides what to keep.
  */
 export async function bundle(
-  dir: string,
+  siteDir: string,
   components: readonly NamedComponent[],
   held: ReadonlySet<string> = new Set(),
 ): Promise<BundleResult> {
   if (components.length === 0) return { ok: true, bundle: EMPTY_BUNDLE };
+  const dir = await realDir(siteDir);
   const entryOf = new Map(
     components.map((component) => [resolve(dir, ...component.file.split("/")), component.tag]),
   );
@@ -378,11 +380,12 @@ const WRAPPER_START = "(function(exports, require, module, __filename, __dirname
  * component that throws while it loads fails alone, as it did when each was a file.
  */
 export async function bundleServer(
-  dir: string,
+  siteDir: string,
   components: readonly NamedComponent[],
   held: ReadonlySet<string> = new Set(),
 ): Promise<ServerBundleResult> {
   if (components.length === 0) return { ok: true, modules: {}, hash: "" };
+  const dir = await realDir(siteDir);
   const entry = `export const modules = {${components
     .map(
       (component) =>

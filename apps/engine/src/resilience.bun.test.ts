@@ -23,8 +23,11 @@ async function siteWithHistory(): Promise<{ dir: string; pageHtml: string }> {
   return { dir, pageHtml: await readFile(join(dir, "pages/index.page.html"), "utf8") };
 }
 
+/** Without SQLite's side files, which the one of macOS leaves behind when it closes. */
 const backups = async (dir: string) =>
-  (await readdir(join(dir, ".cms"))).filter((name) => name.startsWith("site.db.bak-")).sort();
+  (await readdir(join(dir, ".cms")))
+    .filter((name) => name.startsWith("site.db.bak-") && !/-(?:wal|shm)$/.test(name))
+    .sort();
 
 test("a working copy from an older build is set aside and rebuilt from the files, without asking", async () => {
   const { dir, pageHtml } = await siteWithHistory();

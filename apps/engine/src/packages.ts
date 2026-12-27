@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
+import { realDir } from "./files.ts";
 
 /**
  * The npm packages a site's code uses. They are listed in its `package.json` and installed
@@ -78,7 +79,7 @@ async function isMissing(dir: string): Promise<boolean> {
  * it is what makes it read that folder anew, and there is no other way to ask.
  */
 export async function lookAgain(dir: string): Promise<void> {
-  const root = resolve(dir);
+  const root = await realDir(dir);
   const modules = join(root, "node_modules");
   const names: string[] = [];
   // Only those that are there: Bun may fetch a name that it cannot find.

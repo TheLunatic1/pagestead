@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, setDefaultTimeout, test } from "bun:test";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, symlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { agentCode, type CodeWrite, takeBackCode } from "./agent-code.ts";
 import { versionOf } from "./code-routes.ts";
@@ -22,8 +22,8 @@ const mark = (name: string, words = "calc") =>
   `(globalThis as any).${name} = true; export default function Calc() { return <i>${words}</i>; }`;
 const ran = (name: string) => Reflect.get(globalThis, name) === true;
 
-async function start(files: Record<string, string> = {}, trusted = true) {
-  const dir = await tempDir("agent-code");
+async function start(files: Record<string, string> = {}, trusted = true, at?: string) {
+  const dir = at ?? (await tempDir("agent-code"));
   for (const [path, text] of Object.entries(files)) {
     await mkdir(dirname(join(dir, path)), { recursive: true });
     await writeFile(join(dir, path), text);
@@ -202,4 +202,20 @@ test("who may not write code cannot", async () => {
   const code = agentCode(run.site, { name: "Reader", may: false });
   expect(code.write(CALC, PRICE)).rejects.toThrow("not allowed");
   expect(existsSync(join(run.dir, CALC))).toBe(false);
+});
+
+test("a site folder reached through a link is the same site", async () => {
+  const real = await tempDir("agent-code-real");
+  const link = join(await tempDir("agent-code-link"), "site");
+  await symlink(real, link, "junction");
+  const run = await start({ [TAG]: PRICE }, true, link);
+  run.place("c-price-tag");
+  expect(await run.page()).toContain("9 euros");
+  expect((await run.code.write(CALC, mark("ranLinked"))).problems).toEqual([]);
+  run.place("c-calc");
+  expect(await run.page()).not.toContain("<i>calc</i>");
+  expect(ran("ranLinked")).toBe(false);
+  await run.code.write("code/functions/new.ts", `export const GET = () => "new";`);
+  await run.functions.trust("the Git repo");
+  expect((await fetch(`${run.url}/api/new`)).status).toBe(503);
 });
